@@ -1,7 +1,7 @@
 # Coordinate HUD
 
-A lightweight client-side Fabric mod that shows your position, current biome, and the block you're looking at in a compact panel in the top-left corner.
-<img width="287" height="71" alt="image" src="https://github.com/user-attachments/assets/7021e8e3-dae9-4b78-a979-27220c700b68" />
+A lightweight client-side Fabric mod that shows your position, current biome, and the block you're looking at in a compact panel in the top-left corner.  
+<img width="287" height="71" alt="image" src="https://github.com/user-attachments/assets/7021e8e3-dae9-4b78-a979-27220c700b68" />  
 <img width="284" height="154" alt="image" src="https://github.com/user-attachments/assets/347e793b-8903-4a5c-9fdb-bb375dafc747" />
 
 ## Features
