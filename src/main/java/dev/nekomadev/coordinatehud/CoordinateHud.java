@@ -4,11 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.stream.Collectors;
-import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
-import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -19,14 +16,13 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 
-public final class CoordinateHud implements ClientModInitializer {
+public final class CoordinateHud {
     private static final int TEXT = 0xffeef3ff;
     private static final int MUTED = 0xffaebdd5;
     private static final int ACCENT = 0xff78d9ff;
     private boolean visible;
 
-    @Override
-    public void onInitializeClient() {
+    void registerKey() {
         var toggle = KeyMappingHelper.registerKeyMapping(
                 new KeyMapping("key.coordinate_hud.toggle", 'H', KeyMapping.Category.MISC));
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
@@ -34,11 +30,9 @@ public final class CoordinateHud implements ClientModInitializer {
                 if (client.player != null) visible = !visible;
             }
         });
-        HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT,
-                Identifier.fromNamespaceAndPath("coordinate_hud", "panel"), (graphics, delta) -> render(graphics));
     }
 
-    private void render(GuiGraphicsExtractor graphics) {
+    void render(GuiGraphicsExtractor graphics) {
         var client = Minecraft.getInstance();
         if (!visible || client.player == null || client.level == null) return;
 
