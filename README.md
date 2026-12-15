@@ -26,7 +26,7 @@ Coordinate HUD 1.1.0 uses the same JAR for every Minecraft version listed above.
 
 ## Installation
 
-1. Get `CoordinateHUD-1.1.0.jar` for the versions listed above. The published `v1.0.2` build in [Releases](../../releases) supports Minecraft 26.2 only.
+1. Download `CoordinateHUD-1.1.0.jar` from [Releases](../../releases/tag/v1.1.0).
 2. Place the mod and a compatible Fabric API JAR in your Minecraft instance's `mods` folder.
 3. Launch Minecraft with Fabric and press **H** in a world.
 
